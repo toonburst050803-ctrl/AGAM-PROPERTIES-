@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Montserrat", sans-serif;
+  --font-body: "Poppins", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --color-gold-400: #E5B80B;
+  --color-gold-500: #D4AF37;
+  --color-gold-600: #C5A059;
+}
+
+body {
+  background-color: #050505;
+  @apply font-body text-gray-300;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-heading;
+}
+
+@media screen {
+  .a4-wrapper {
+    min-height: 100vh;
+    padding: 100px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    overflow-x: auto;
+  }
+
+  .a4-page {
+    width: 1122.5px;
+    height: 793.7px;
+    flex-shrink: 0;
+    background: #050505;
+    border: 1px solid rgba(212,175,55,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #050505;
+  }
+
+  .a4-wrapper {
+    padding: 0;
+    display: block;
+    gap: 0;
+  }
+
+  .a4-page {
+    width: 297mm;
+    height: 210mm;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background-color: #050505 !important;
+    margin: 0;
+    outline: 1px solid rgba(212,175,55,0.15);
+    outline-offset: -1px;
+  }
+  
+  .print-banner {
+    display: none !important;
+  }
+
+  .print-animate {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  * {
+    /* Prevent backdrop-filter and mix-blend-mode from corrupting PDF outputs in chromium */
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+}
+
+* {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.text-balance {
+  text-wrap: balance;
+}

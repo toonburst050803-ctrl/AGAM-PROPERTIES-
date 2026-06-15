@@ -1,0 +1,6 @@
+{
+  "name": "AGAM Properties Profile",
+  "description": "Premium corporate profile and portfolio for AGAM PROPERTIES & CONSTRUCTION.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
