@@ -1,23 +1,34 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Logo, SectionTitle } from './Shared';
+import { X } from 'lucide-react';
 
 export const ShowcasePage = () => {
+   const [selectedProject, setSelectedProject] = useState<{ title: string, img: string, modalImgs?: string[] } | null>(null);
    const projects = [
       { title: "Resale Projects", img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" },
       { title: "Apartment Projects", img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80" },
-      { title: "Land Projects", img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80" },
-      { title: "Builder Promotions", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" }
+      { title: "Land", img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80" },
+      { 
+         title: "Construction", 
+         img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80", 
+         modalImgs: [
+            "https://lh3.googleusercontent.com/gps-cs-s/APNQkAFqEMHj8TE29DlA_eRQKzvOjFrhL33mx5coFPuEztiuJYJQhw_WThTqWzwkSvctiuLU_wSOj81VvNnxhnCjD4QHM5NZbWs75l_aahsCOBE25sEpsbKq5MUWQQAfqZIJqhUuLG0=s1360-w1360-h1020-rw",
+            "https://lh3.googleusercontent.com/gps-cs-s/APNQkAEDdOE3OyrLoIPcdV7_JFsuQ20DMgN2CFXVBJwdKitJHkoV91OM4rOH-ERetMMhKW0UiM3R53tghoj7kz29wGjfseg_Qoubg_nBfUFWbKnGBgyIisGlT0EyXLI1DPh8GsAZKeXI=s1360-w1360-h1020-rw",
+            "https://lh3.googleusercontent.com/gps-cs-s/APNQkAGzohGkfa14w0ZWu_VzdE9oCFasElu_EUXrh9WAiRGG8n6uCutCN9UxB0tW0n9VU5K6e1aJDDtGQTHwV12givznLes6hcb74wzGVRKC2XPZRdhx7WTLfABMJLXKvQc3d47WUO9dBw=s1360-w1360-h1020-rw",
+            "https://lh3.googleusercontent.com/gps-cs-s/APNQkAHqyYMiBq951-EtJPshRRbIdTJv1loN5znHSi1cUtczUv1rOBGcBCzSc2CuQBhH3syQ559PAyfpyI37JNswMciGQqQRKe_0RWCdRzwPxRSS_xwdiZ3OYj2R_F8nOVxvePgxpb-xdkhVnNQ=s1360-w1360-h1020-rw"
+         ]
+      }
    ];
    return (
       <div className="a4-page bg-[#050505] p-16 flex flex-col box-border">
          <SectionTitle title="Featured Projects" subtitle="Portfolio Highlights" />
-         <div className="flex-1 grid grid-cols-2 gap-8 mt-4">
+         <div className="flex-1 grid grid-cols-2 grid-rows-2 gap-6 mt-4 min-h-0 pb-4">
             {projects.map((proj, i) => (
-               <div key={i} className="relative group border border-gold-500/20 bg-[#0A0A0A] p-2 flex flex-col overflow-hidden">
+               <div key={i} onClick={() => setSelectedProject(proj)} className="cursor-pointer relative group border border-gold-500/20 bg-[#0A0A0A] p-2 flex flex-col overflow-hidden min-h-0">
                   <div className="flex-1 overflow-hidden relative">
                      <img src={proj.img} alt={proj.title} className="w-full h-full object-cover grayscale opacity-80 transition duration-1000 ease-out group-hover:scale-105 group-hover:opacity-100 group-hover:grayscale-0" />
                      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-80 pointer-events-none"></div>
-                     <div className="p-4 flex flex-col bg-[#050505] absolute bottom-4 left-4 right-4 border border-gold-500/10 z-10">
+                     <div className="p-4 flex flex-col bg-[#050505] absolute bottom-4 left-4 right-4 border border-gold-500/10 z-10 transition-colors group-hover:border-gold-500/50">
                         <div className="w-8 h-px bg-gold-500 mb-2"></div>
                         <h3 className="text-xs font-heading font-medium text-white tracking-[0.2em] uppercase">{proj.title}</h3>
                      </div>
@@ -25,6 +36,36 @@ export const ShowcasePage = () => {
                </div>
             ))}
          </div>
+
+         {selectedProject && (
+            <div className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-8 print:hidden">
+               <button 
+                  onClick={() => setSelectedProject(null)}
+                  className="absolute top-8 right-8 text-white hover:text-gold-500 transition-colors"
+               >
+                  <X className="w-10 h-10" />
+               </button>
+               <div className="max-w-7xl w-full h-full flex flex-col justify-center pt-10 pb-10">
+                  <div className="flex items-center gap-4 mb-8 shrink-0">
+                     <div className="w-12 h-px bg-gold-500"></div>
+                     <h2 className="text-3xl font-heading font-light tracking-[0.2em] text-white uppercase">{selectedProject.title}</h2>
+                  </div>
+                  <div className={`overflow-y-auto max-h-[75vh] pr-4 ${selectedProject.modalImgs ? '' : 'border border-gold-500/20 p-2 bg-[#0A0A0A]'}`}>
+                     {selectedProject.modalImgs && selectedProject.modalImgs.length > 0 ? (
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+                           {selectedProject.modalImgs.map((img, idx) => (
+                              <div key={idx} className="border border-gold-500/20 p-2 bg-[#0A0A0A]">
+                                 <img src={img} alt={`${selectedProject.title} ${idx + 1}`} className="w-full h-auto object-cover grayscale-0" />
+                              </div>
+                           ))}
+                        </div>
+                     ) : (
+                        <img src={selectedProject.img} alt={selectedProject.title} className="w-full h-[70vh] object-contain grayscale-0" />
+                     )}
+                  </div>
+               </div>
+            </div>
+         )}
       </div>
    );
 }
